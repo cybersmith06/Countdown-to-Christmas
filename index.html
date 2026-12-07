@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown To Xmas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-image: url("https://images.pexels.com/photos/724375/pexels-photo-724375.jpeg?cs=srgb&dl=pexels-weekendplayer-724375.jpg&fm=jpg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-size: cover;
+            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            text-align: center;
+        }
+        .main{
+            margin: 30px;
+        }
+        .content{
+            
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            margin: 30px;
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+            padding: 20px;
+        }
+        h3{
+            color: azure;
+            padding: 20px;
+            margin-top: 55px;        
+        }
+
+        h1{
+            color: white;
+            text-shadow: 0 0 20px red,
+            0 0 15px red,
+            0 0 15px red,
+            0 0 15px red,
+            0 0 15px red,
+            0 0 15px red,
+            0 0 15px red;
+        }
+        h1 span{
+           font-size: 40px;
+        }
+        .fa-sleigh{
+            animation: slide infinite 2s linear;
+        }
+
+        @keyframes slide {
+            0%,100%{
+                transform: translateX(0px);
+            }
+            50%{
+                transform: translateX(15px);
+                opacity: 1;
+            }
+        }
+
+
+        .countdown{
+            color: gold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .card{
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            padding: 10px;
+
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+        }
+
+    </style>
+</head>
+<body>
+            
+    <div class="content">
+        <h1>
+            <i class="fa-solid fa-bell fa-shake"></i>
+            <i class="fa-solid fa-clock-rotate-left" fa-spin></i>
+            Countdown to 
+            <span>
+                <i class="fa-solid fa-candy-cane"></i>
+                Christmas 
+                <i class="fa-solid fa-sleigh"></i>
+            </span>
+        </h1>
+
+        <h3>
+            <i class="fa-solid fa-snowman"></i>
+            <i class="fa-solid fa-snowflake"></i>
+            The most wonderful time of the Year 
+            <i class="fa-solid fa-tree"></i>
+            <i class="fa-solid fa-gifts"></i>   
+        </h3>
+
+
+        <div class="countdown">
+            <div class="card">
+                <h2 id="days">0</h2>
+                <p>Days</p>
+            </div>
+
+            <div class="card">
+                <h2 id="hours">0</h2>
+                <p>Hours</p>
+            </div>
+
+            <div class="card">
+                <h2 id="minutes">0</h2>
+                <p>Minutes</p>
+            </div>
+
+            <div class="card">
+                <h2 id="seconds">0</h2>
+                <p>Seconds</p>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        function Countdown() {
+             let Xmas = new Date("2026-12-25")
+            let now = new Date()
+            let diff = Xmas - now
+
+            let days =  Math.floor(diff/(1000*60*60*24))
+            let hours =  Math.floor(diff/(1000*60*60)) % 24
+            let minutes =  Math.floor(diff/(1000*60)) % 60
+            let seconds =  Math.floor(diff/(1000)) % 60
+             
+            document.getElementById("days").innerText = days
+            document.getElementById("hours").innerText = hours
+            document.getElementById("minutes").innerText = minutes
+            document.getElementById("seconds").innerText = seconds
+        }
+        Countdown()
+        setInterval(Countdown, 1000)
+    </script>
+</body>
+</html>
